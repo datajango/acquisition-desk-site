@@ -1,0 +1,139 @@
+{
+  "seedDate": "2026-12-06",
+  "users": {
+    "analyst1": [
+      "analyst"
+    ],
+    "diligence1": [
+      "diligence"
+    ],
+    "diligence2": [
+      "diligence"
+    ],
+    "ic1": [
+      "ic"
+    ],
+    "ic2": [
+      "ic"
+    ],
+    "ic3": [
+      "ic"
+    ],
+    "ic4": [
+      "ic"
+    ],
+    "integration1": [
+      "integration"
+    ],
+    "integration2": [
+      "integration"
+    ],
+    "finance1": [
+      "finance"
+    ],
+    "legal1": [
+      "legal"
+    ],
+    "admin": [
+      "admin"
+    ]
+  },
+  "targets": {
+    "quillmark": "1b77391b-9b54-5efd-85be-76d19080b916",
+    "reelhaven": "07466a2c-1179-5da5-8908-72bd74f79819",
+    "huddlewise": "7bfde9b4-de1d-5e7e-ad28-6eef675e8ef6",
+    "tallyform": "8649ad3b-0ff5-5381-a6ca-976fbe2c2b66",
+    "ledgerleaf": "9042ba6f-67d5-59eb-abf7-6b16baf2fc4f",
+    "astertrail": "24e58eda-9731-5561-997f-6301726a0389"
+  },
+  "ids": {
+    "target": {
+      "quillmark": "1b77391b-9b54-5efd-85be-76d19080b916",
+      "reelhaven": "07466a2c-1179-5da5-8908-72bd74f79819",
+      "huddlewise": "7bfde9b4-de1d-5e7e-ad28-6eef675e8ef6",
+      "tallyform": "8649ad3b-0ff5-5381-a6ca-976fbe2c2b66",
+      "ledgerleaf": "9042ba6f-67d5-59eb-abf7-6b16baf2fc4f",
+      "astertrail": "24e58eda-9731-5561-997f-6301726a0389",
+      "quillmark-auth": "927f7da0-ef08-5fd5-9d3a-29a92a35570d",
+      "quillmark-billing": "f9e88694-f829-50fa-96c4-df90672d65d5",
+      "huddlewise-security": "be231ae5-3a49-5d80-b39a-e15982940599"
+    },
+    "icmemo": {
+      "quillmark": "2fe8cf9c-0d13-5c52-b025-ebab95236959",
+      "reelhaven": "63276bde-c68b-5250-b3ef-8489d53c1d35",
+      "huddlewise": "d8fd0ad1-f0c9-5ab3-b6c8-01f475d66f05",
+      "tallyform": "90017f8c-9fb9-5ebe-bf32-ead1f0239b5c",
+      "ledgerleaf": "3242d553-90a1-58a4-9f5c-ef8b6be2058a",
+      "astertrail": "2b79b07a-ac0e-55e0-9584-dc11c65442c6",
+      "quillmark-auth": "f1cb2c08-7ec6-506c-b203-f653c361ac1b",
+      "quillmark-billing": "304f12a0-aefa-5ea6-b615-703b941742bb",
+      "huddlewise-security": "eba48d2c-a19f-5322-9b92-8a92503fb065"
+    },
+    "loi": {
+      "quillmark": "4e4c0a88-dcee-5474-9484-a731cc51b9ce",
+      "reelhaven": "6ade0fce-f219-5433-8dda-8dc91aa521e8",
+      "huddlewise": "58300fef-3b0d-5532-9b96-84aef7d70178",
+      "tallyform": "4df80603-369d-5e48-a148-60382a788f53",
+      "ledgerleaf": "63966fde-4dae-59ca-8cbf-98f0a8391413",
+      "astertrail": "0789bd8f-54e1-547c-8fa6-94e41117c3f9",
+      "quillmark-auth": "86e11683-2fb7-58bf-aa74-e4efe2e23b70",
+      "quillmark-billing": "6103bcc4-9b81-5ad6-bd0e-6ff98e584d62",
+      "huddlewise-security": "3a098630-b894-5739-b88c-0c5704ee9469"
+    },
+    "deal": {
+      "quillmark": "a6fdcbd6-f73c-5c07-a698-6ed573ead4e8",
+      "reelhaven": "b1350680-586e-53f5-8f26-5faefeae3f94",
+      "huddlewise": "75399375-8ee0-57e9-a16c-f4d371c78b0c",
+      "tallyform": "ff69d1bf-1f26-5e80-9119-022d7360a39a",
+      "ledgerleaf": "537e42c8-e084-5857-a060-0a3bac563d14",
+      "astertrail": "17675e5f-2788-5160-99eb-d22ae6f4cd61",
+      "quillmark-auth": "41c7ce05-c950-592e-b1f5-370d0fa13f14",
+      "quillmark-billing": "b7120253-20a8-5a84-8e41-6aba0b0018af",
+      "huddlewise-security": "3ee5c1ad-d0f8-5880-bd19-94b255cae42c"
+    },
+    "diligenceitem": {
+      "quillmark": "484e171a-4183-567c-a98e-c7beeb1fdcb8",
+      "reelhaven": "5b4c036e-2950-5b4e-93d6-2f315354742f",
+      "huddlewise": "c503481a-41a7-5635-9bc8-fb92c70a5d15",
+      "tallyform": "41a4e2c4-1e98-5509-ad45-430a821ec855",
+      "ledgerleaf": "a1ac7d2b-51d9-5631-afd3-a497f4087972",
+      "astertrail": "fc2c0221-67d1-5f66-aed1-5fc51c401af4",
+      "quillmark-auth": "0160e712-a4f1-5482-a5a3-9e4e087d482b",
+      "quillmark-billing": "d14f2874-05e2-5be3-9527-b4a1725188eb",
+      "huddlewise-security": "574d0d76-a2f3-516d-9e83-4a7f6785ed27"
+    },
+    "integrationplan": {
+      "quillmark": "64abc26e-8cd7-5846-bec8-7b66763d881a",
+      "reelhaven": "ceaf1e4d-9bd2-5a7c-819e-6b3de0ce3eb4",
+      "huddlewise": "2b5cb683-f3eb-5ba1-a85c-199c83573f01",
+      "tallyform": "2850acaa-cac2-5521-a0f9-af4678bed07d",
+      "ledgerleaf": "d95e3ac5-4461-5cbb-9f9f-8ebf65360e97",
+      "astertrail": "3854bac6-c3a2-5318-a41e-bba4aabb1091",
+      "quillmark-auth": "cc74cfce-8256-5e5a-b5fb-2d1e61214979",
+      "quillmark-billing": "84296c2f-c358-53bc-836e-e9848e37fdf9",
+      "huddlewise-security": "2875950b-d3e4-5a4c-9c6a-539440480920"
+    },
+    "workstream": {
+      "quillmark": "6acf4f1d-4275-5236-a1d8-ecfab09186a6",
+      "reelhaven": "fe9b4f38-17cf-535d-82d5-3a94078634c1",
+      "huddlewise": "88df5adf-8d66-5af0-bc5b-ae0733859c02",
+      "tallyform": "a08259ed-063e-5225-ba25-3ad7e9b579f7",
+      "ledgerleaf": "d172b55b-02e7-54d4-805f-d6a024dfb6fd",
+      "astertrail": "0545f8ef-e281-5be6-a91a-4897b1f664b2",
+      "quillmark-auth": "fefbd535-7db1-59b1-a6ee-ca1f5297c137",
+      "quillmark-billing": "ea0c5710-e888-54a8-b05f-e84082671aaf",
+      "huddlewise-security": "bf843d10-4793-5a7e-aa06-5a7f38876b0e"
+    },
+    "pricingchange": {
+      "quillmark": "18bebe97-b87a-5448-8a26-03f735061536",
+      "reelhaven": "38401b2a-59a6-58ec-8fe1-25f160061d51",
+      "huddlewise": "87c8e913-2180-59a8-942e-22ae456732e2",
+      "tallyform": "1a157643-03dc-5fbe-a936-8296871d587e",
+      "ledgerleaf": "3f021967-3b02-544d-9191-60b230595cbb",
+      "astertrail": "c3481361-b066-5863-a4ca-e372b2ea34a9",
+      "quillmark-auth": "a72478fd-6b29-588b-8985-bf3eff2bc968",
+      "quillmark-billing": "f5679e96-9d1e-576b-8385-b21a3c6b7fb3",
+      "huddlewise-security": "67e1cebc-5db7-555d-a206-ad0825a8db84"
+    }
+  }
+}

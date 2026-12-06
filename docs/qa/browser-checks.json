@@ -1,0 +1,166 @@
+[
+  {
+    "button": "Check quorum & approve",
+    "response": "422 \u00b7 RULE_VIOLATION: Approval needs three distinct approving voters and zero vetoes."
+  },
+  {
+    "button": "Sign within mandate",
+    "response": "422 \u00b7 RULE_VIOLATION: Signed enterprise value must stay within this target\u2019s approved IC mandate."
+  },
+  {
+    "button": "Approve & cut over",
+    "response": "403 \u00b7 GUARD_FAILED: Transition 'cutover' refused: guard expression evaluated false"
+  },
+  {
+    "button": "Check notice & make effective",
+    "response": "422 \u00b7 RULE_VIOLATION: Pricing needs required sign-offs, grandfathering for free-tier cuts, and 30 elapsed notice days."
+  },
+  {
+    "browser_workflow": "Independent auth cutover, completion, then billing cutover",
+    "passed": true
+  },
+  {
+    "view": "pipeline",
+    "width": 1440,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 1440,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 1440,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 1440,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pipeline",
+    "width": 1440,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 1440,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 1440,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 1440,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "pipeline",
+    "width": 390,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 390,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 390,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 390,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pipeline",
+    "width": 390,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 390,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 390,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 390,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "pipeline",
+    "width": 320,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 320,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 320,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 320,
+    "theme": "dark",
+    "overflow": false
+  },
+  {
+    "view": "pipeline",
+    "width": 320,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "committee",
+    "width": 320,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "integration",
+    "width": 320,
+    "theme": "light",
+    "overflow": false
+  },
+  {
+    "view": "pricing",
+    "width": 320,
+    "theme": "light",
+    "overflow": false
+  }
+]

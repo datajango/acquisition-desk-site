@@ -1,0 +1,524 @@
+[
+  {
+    "name": "unprivileged reader refused",
+    "passed": true,
+    "status": 403,
+    "code": "FORBIDDEN"
+  },
+  {
+    "name": "initial state is forced by server",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "edit target",
+    "passed": true,
+    "status": 422,
+    "code": "INVALID_TRANSITION"
+  },
+  {
+    "name": "startdiligence",
+    "passed": true,
+    "status": 422,
+    "code": "INVALID_TRANSITION"
+  },
+  {
+    "name": "recordnda",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit target",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "startdiligence",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit target",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "startdiligence",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "requestic",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "requestic",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "waiveflag",
+    "passed": true,
+    "status": 403,
+    "code": "GUARD_FAILED"
+  },
+  {
+    "name": "waiveflag",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "waiveflag",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "requestic",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create icmemo",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "submitmemo",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "approvememo",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 409,
+    "code": "DUPLICATE"
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit icvote",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "approvememo",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit icmemo",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "approvetarget",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit icmemo",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "forged actor on create refused",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create icvote",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "castvote",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "approvememo",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create loi",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "issueloi",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "openloi",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create deal",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "signdeal",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit deal",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "signdeal",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "marksigned",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit deal",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "integration before close refused",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "closedeal",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "closedeal",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "recordclearance",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "closedeal",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "markclosed",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "create integrationplan",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 403,
+    "code": "GUARD_FAILED"
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit workstream",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit workstream",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit workstream",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "edit workstream",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "completework",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "cutover",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "rollback",
+    "passed": true,
+    "status": 422,
+    "code": "REQUIRED_FIELD"
+  },
+  {
+    "name": "rollback",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "makeeffective",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "edit pricingchange",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create pricingchange",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "recordnotice",
+    "passed": true,
+    "status": 403,
+    "code": "GUARD_FAILED"
+  },
+  {
+    "name": "financeapprove",
+    "passed": true,
+    "status": 403,
+    "code": "GUARD_FAILED"
+  },
+  {
+    "name": "financeapprove",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "legalapprove",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "recordnotice",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "recordnotice",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "makeeffective",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "create pricingchange",
+    "passed": true,
+    "status": 201,
+    "code": null
+  },
+  {
+    "name": "financeapprove",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "legalapprove",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "recordnotice",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "makeeffective",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "lapseloi",
+    "passed": true,
+    "status": 422,
+    "code": "RULE_VIOLATION"
+  },
+  {
+    "name": "run expiry schedule",
+    "passed": true,
+    "status": 200,
+    "code": null
+  },
+  {
+    "name": "lapseloi",
+    "passed": true,
+    "status": 422,
+    "code": "INVALID_TRANSITION"
+  },
+  {
+    "name": "history accessible",
+    "passed": true,
+    "status": 200,
+    "code": null
+  }
+]

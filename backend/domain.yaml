@@ -1,0 +1,1709 @@
+# Fictional demonstration. Source: scripts/build-domain.py.
+domain:
+  name: acquisition
+  version: 1.0.0
+  description: Fictional Larkspur Software Group acquisition and integration workflows.
+  resources:
+    target:
+      collection: targets
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        code:
+          type: string
+          required: true
+          unique: true
+        name:
+          type: string
+          required: true
+        category:
+          type: string
+          enum:
+          - productivity
+          - media
+          - events
+          - consumer
+          - devtools
+          - marketing
+          required: true
+        arr:
+          type: decimal
+          required: true
+          min: 0
+        mau:
+          type: integer
+          min: 0
+          default: 0
+        askingEv:
+          type: decimal
+          required: true
+          min: 0
+        ndaSigned:
+          type: boolean
+          default: false
+        owner:
+          type: string
+          required: true
+        enteredAt:
+          type: datetime
+          autoNow: create
+          immutable: true
+        status:
+          type: string
+          default: sourced
+          required: true
+      permissions:
+        list: &id001
+        - analyst
+        - diligence
+        - ic
+        - integration
+        - finance
+        - legal
+        - admin
+        get: *id001
+        create:
+        - analyst
+        - admin
+        update:
+        - analyst
+        - ic
+        - legal
+        - admin
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: sourced
+        states:
+          sourced:
+            transitions:
+              screen:
+                to: screening
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+          screening:
+            transitions:
+              recordnda:
+                to: nda
+                guards:
+                - analyst
+                sets:
+                  ndaSigned: true
+                  enteredAt: now()
+              passtarget:
+                to: passed
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+          nda:
+            transitions:
+              startdiligence:
+                to: diligence
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+          diligence:
+            transitions:
+              requestic:
+                to: ic_review
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+              passtarget:
+                to: passed
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+          ic_review:
+            transitions:
+              approvetarget:
+                to: approved
+                guards:
+                - ic
+                - admin
+                sets:
+                  enteredAt: now()
+              passtarget:
+                to: passed
+                guards:
+                - ic
+                sets:
+                  enteredAt: now()
+          approved:
+            transitions:
+              openloi:
+                to: loi
+                guards:
+                - analyst
+                sets:
+                  enteredAt: now()
+          loi:
+            transitions:
+              marksigned:
+                to: signed
+                guards:
+                - legal
+                - admin
+                sets:
+                  enteredAt: now()
+              returnapproved:
+                to: approved
+                guards:
+                - admin
+                sets:
+                  enteredAt: now()
+          signed:
+            transitions:
+              markclosed:
+                to: closed
+                guards:
+                - legal
+                - admin
+                sets:
+                  enteredAt: now()
+          closed: {}
+          passed: {}
+      history:
+        events:
+          screen:
+            trigger: transition
+            transition: screen
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target screen
+            severity: info
+          recordNda:
+            trigger: transition
+            transition: recordnda
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target recordNda
+            severity: info
+          passTarget:
+            trigger: transition
+            transition: passtarget
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target passTarget
+            severity: info
+          startDiligence:
+            trigger: transition
+            transition: startdiligence
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target startDiligence
+            severity: info
+          requestIc:
+            trigger: transition
+            transition: requestic
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target requestIc
+            severity: info
+          approveTarget:
+            trigger: transition
+            transition: approvetarget
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target approveTarget
+            severity: info
+          openLoi:
+            trigger: transition
+            transition: openloi
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target openLoi
+            severity: info
+          markSigned:
+            trigger: transition
+            transition: marksigned
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target markSigned
+            severity: info
+          returnApproved:
+            trigger: transition
+            transition: returnapproved
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target returnApproved
+            severity: info
+          markClosed:
+            trigger: transition
+            transition: markclosed
+            capture:
+            - code
+            - name
+            - category
+            - arr
+            - mau
+            - askingEv
+            - ndaSigned
+            - owner
+            - enteredAt
+            - status
+            label: target markClosed
+            severity: info
+        display:
+          endpoint: true
+    diligenceitem:
+      collection: diligence-items
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        stream:
+          type: string
+          required: true
+          enum:
+          - financial
+          - legal
+          - technical
+          - security
+          - product
+          - people
+        summary:
+          type: text
+          required: true
+        raisedBy:
+          type: string
+          immutable: true
+        waivedBy:
+          type: string
+          immutable: true
+        justification:
+          type: text
+        status:
+          type: string
+          default: open
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id002
+        - diligence
+        - legal
+        update: *id002
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: open
+        states:
+          open:
+            transitions:
+              clearitem:
+                to: cleared
+                guards:
+                - diligence
+                - legal
+              raiseflag:
+                to: red_flag
+                guards:
+                - diligence
+                - legal
+                sets:
+                  raisedBy: $user.id
+          red_flag:
+            transitions:
+              waiveflag:
+                to: waived
+                guards:
+                - diligence
+                - legal
+                requiredFields:
+                - justification
+                sets:
+                  waivedBy: $user.id
+                guard: $user.id != $record.raisedBy
+          cleared: {}
+          waived: {}
+      history:
+        events:
+          clearItem:
+            trigger: transition
+            transition: clearitem
+            capture:
+            - target
+            - stream
+            - summary
+            - raisedBy
+            - waivedBy
+            - justification
+            - status
+            label: diligenceitem clearItem
+            severity: info
+          raiseFlag:
+            trigger: transition
+            transition: raiseflag
+            capture:
+            - target
+            - stream
+            - summary
+            - raisedBy
+            - waivedBy
+            - justification
+            - status
+            label: diligenceitem raiseFlag
+            severity: info
+          waiveFlag:
+            trigger: transition
+            transition: waiveflag
+            capture:
+            - target
+            - stream
+            - summary
+            - raisedBy
+            - waivedBy
+            - justification
+            - status
+            label: diligenceitem waiveFlag
+            severity: info
+        display:
+          endpoint: true
+    icmemo:
+      collection: ic-memos
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        title:
+          type: string
+          required: true
+        rationale:
+          type: text
+          required: true
+        approvedMaxEv:
+          type: decimal
+          required: true
+          min: 1
+        authorId:
+          type: string
+          immutable: true
+        status:
+          type: string
+          default: draft
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id003
+        - analyst
+        - ic
+        update: *id003
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: draft
+        states:
+          draft:
+            transitions:
+              submitmemo:
+                to: voting
+                guards:
+                - analyst
+                - ic
+                sets:
+                  authorId: $user.id
+          voting:
+            transitions:
+              approvememo:
+                to: approved
+                guards:
+                - ic
+          approved: {}
+      history:
+        events:
+          submitMemo:
+            trigger: transition
+            transition: submitmemo
+            capture:
+            - target
+            - title
+            - rationale
+            - approvedMaxEv
+            - authorId
+            - status
+            label: icmemo submitMemo
+            severity: info
+          approveMemo:
+            trigger: transition
+            transition: approvememo
+            capture:
+            - target
+            - title
+            - rationale
+            - approvedMaxEv
+            - authorId
+            - status
+            label: icmemo approveMemo
+            severity: info
+        display:
+          endpoint: true
+    icvote:
+      collection: ic-votes
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        memo:
+          type: reference
+          references: adl.acquisition.acquisition.icmemo
+          required: true
+          immutable: true
+        decision:
+          type: string
+          required: true
+          enum:
+          - approve
+          - veto
+        voterId:
+          type: string
+          immutable: true
+        note:
+          type: text
+          required: true
+        status:
+          type: string
+          default: draft
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id004
+        - ic
+        update: *id004
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: draft
+        states:
+          draft:
+            transitions:
+              castvote:
+                to: cast
+                guards:
+                - ic
+                sets:
+                  voterId: $user.id
+          cast: {}
+      history:
+        events:
+          castVote:
+            trigger: transition
+            transition: castvote
+            capture:
+            - memo
+            - decision
+            - voterId
+            - note
+            - status
+            label: icvote castVote
+            severity: info
+        display:
+          endpoint: true
+      indexes:
+      - fields:
+        - memo
+        - voterId
+        unique: true
+    loi:
+      collection: lois
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        exclusivityEnds:
+          type: datetime
+          required: true
+        terms:
+          type: text
+          required: true
+        status:
+          type: string
+          default: draft
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id005
+        - analyst
+        - legal
+        - admin
+        update: *id005
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: draft
+        states:
+          draft:
+            transitions:
+              issueloi:
+                to: active
+                guards:
+                - analyst
+                - legal
+          active:
+            transitions:
+              signloi:
+                to: signed
+                guards:
+                - legal
+              lapseloi:
+                to: lapsed
+                guards:
+                - admin
+          signed: {}
+          lapsed: {}
+      history:
+        events:
+          issueLoi:
+            trigger: transition
+            transition: issueloi
+            capture:
+            - target
+            - exclusivityEnds
+            - terms
+            - status
+            label: loi issueLoi
+            severity: info
+          signLoi:
+            trigger: transition
+            transition: signloi
+            capture:
+            - target
+            - exclusivityEnds
+            - terms
+            - status
+            label: loi signLoi
+            severity: info
+          lapseLoi:
+            trigger: transition
+            transition: lapseloi
+            capture:
+            - target
+            - exclusivityEnds
+            - terms
+            - status
+            label: loi lapseLoi
+            severity: info
+        display:
+          endpoint: true
+    deal:
+      collection: deals
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        memo:
+          type: reference
+          references: adl.acquisition.acquisition.icmemo
+          required: true
+          immutable: true
+        loi:
+          type: reference
+          references: adl.acquisition.acquisition.loi
+          required: true
+          immutable: true
+        signedEv:
+          type: decimal
+          required: true
+          min: 1
+        regulatoryThreshold:
+          type: decimal
+          required: true
+          min: 1
+          default: 100000000
+        regulatoryCleared:
+          type: boolean
+          default: false
+          immutable: true
+        clearanceEvidence:
+          type: text
+        signedBy:
+          type: string
+          immutable: true
+        closedBy:
+          type: string
+          immutable: true
+        status:
+          type: string
+          default: draft
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id006
+        - legal
+        update: *id006
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: draft
+        states:
+          draft:
+            transitions:
+              signdeal:
+                to: signed
+                guards:
+                - legal
+                sets:
+                  signedBy: $user.id
+          signed:
+            transitions:
+              recordclearance:
+                to: cleared
+                guards:
+                - legal
+                requiredFields:
+                - clearanceEvidence
+                sets:
+                  regulatoryCleared: true
+              closedeal:
+                to: closed
+                guards:
+                - legal
+                sets:
+                  closedBy: $user.id
+          cleared:
+            transitions:
+              closedeal:
+                to: closed
+                guards:
+                - legal
+                sets:
+                  closedBy: $user.id
+          closed: {}
+      history:
+        events:
+          signDeal:
+            trigger: transition
+            transition: signdeal
+            capture:
+            - target
+            - memo
+            - loi
+            - signedEv
+            - regulatoryThreshold
+            - regulatoryCleared
+            - clearanceEvidence
+            - signedBy
+            - closedBy
+            - status
+            label: deal signDeal
+            severity: info
+          recordClearance:
+            trigger: transition
+            transition: recordclearance
+            capture:
+            - target
+            - memo
+            - loi
+            - signedEv
+            - regulatoryThreshold
+            - regulatoryCleared
+            - clearanceEvidence
+            - signedBy
+            - closedBy
+            - status
+            label: deal recordClearance
+            severity: info
+          closeDeal:
+            trigger: transition
+            transition: closedeal
+            capture:
+            - target
+            - memo
+            - loi
+            - signedEv
+            - regulatoryThreshold
+            - regulatoryCleared
+            - clearanceEvidence
+            - signedBy
+            - closedBy
+            - status
+            label: deal closeDeal
+            severity: info
+        display:
+          endpoint: true
+    integrationplan:
+      collection: integration-plans
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        deal:
+          type: reference
+          references: adl.acquisition.acquisition.deal
+          required: true
+          immutable: true
+        name:
+          type: string
+          required: true
+        owner:
+          type: string
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id007
+        - integration
+        update: *id007
+        delete:
+        - maintenance
+      features:
+        audit: true
+    workstream:
+      collection: workstreams
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        plan:
+          type: reference
+          references: adl.acquisition.acquisition.integrationplan
+          required: true
+          immutable: true
+        kind:
+          type: string
+          required: true
+          enum:
+          - auth
+          - billing
+          - infra
+          - data
+          - support
+          immutable: true
+        summary:
+          type: text
+          required: true
+        backupVerified:
+          type: boolean
+          default: false
+        backupEvidence:
+          type: text
+        rollbackPlan:
+          type: text
+        readyBy:
+          type: string
+          immutable: true
+        approvedBy:
+          type: string
+          immutable: true
+        rollbackReason:
+          type: text
+        status:
+          type: string
+          default: planned
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id008
+        - integration
+        update: *id008
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: planned
+        states:
+          planned:
+            transitions:
+              startwork:
+                to: in_progress
+                guards:
+                - integration
+          in_progress:
+            transitions:
+              markready:
+                to: cutover_ready
+                guards:
+                - integration
+                sets:
+                  readyBy: $user.id
+          cutover_ready:
+            transitions:
+              cutover:
+                to: cutover
+                guards:
+                - integration
+                sets:
+                  approvedBy: $user.id
+                guard: $user.id != $record.readyBy
+          cutover:
+            transitions:
+              completework:
+                to: done
+                guards:
+                - integration
+              rollback:
+                to: rolled_back
+                guards:
+                - integration
+                requiredFields:
+                - rollbackReason
+          done: {}
+          rolled_back: {}
+      history:
+        events:
+          startWork:
+            trigger: transition
+            transition: startwork
+            capture:
+            - plan
+            - kind
+            - summary
+            - backupVerified
+            - backupEvidence
+            - rollbackPlan
+            - readyBy
+            - approvedBy
+            - rollbackReason
+            - status
+            label: workstream startWork
+            severity: info
+          markReady:
+            trigger: transition
+            transition: markready
+            capture:
+            - plan
+            - kind
+            - summary
+            - backupVerified
+            - backupEvidence
+            - rollbackPlan
+            - readyBy
+            - approvedBy
+            - rollbackReason
+            - status
+            label: workstream markReady
+            severity: info
+          cutover:
+            trigger: transition
+            transition: cutover
+            capture:
+            - plan
+            - kind
+            - summary
+            - backupVerified
+            - backupEvidence
+            - rollbackPlan
+            - readyBy
+            - approvedBy
+            - rollbackReason
+            - status
+            label: workstream cutover
+            severity: info
+          completeWork:
+            trigger: transition
+            transition: completework
+            capture:
+            - plan
+            - kind
+            - summary
+            - backupVerified
+            - backupEvidence
+            - rollbackPlan
+            - readyBy
+            - approvedBy
+            - rollbackReason
+            - status
+            label: workstream completeWork
+            severity: info
+          rollBack:
+            trigger: transition
+            transition: rollback
+            capture:
+            - plan
+            - kind
+            - summary
+            - backupVerified
+            - backupEvidence
+            - rollbackPlan
+            - readyBy
+            - approvedBy
+            - rollbackReason
+            - status
+            label: workstream rollBack
+            severity: info
+        display:
+          endpoint: true
+      indexes:
+      - fields:
+        - plan
+        - kind
+        unique: true
+    pricingchange:
+      collection: pricing-changes
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        title:
+          type: string
+          required: true
+        increasePercent:
+          type: decimal
+          required: true
+          min: 0
+        cutsFreeTier:
+          type: boolean
+          default: false
+        grandfatheringDecision:
+          type: text
+        financeBy:
+          type: string
+          immutable: true
+        legalBy:
+          type: string
+          immutable: true
+        noticeSentAt:
+          type: datetime
+        noticeEvidence:
+          type: text
+        effectiveAt:
+          type: datetime
+          required: true
+        status:
+          type: string
+          default: draft
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id009
+        - finance
+        - legal
+        update: *id009
+        delete:
+        - maintenance
+      features:
+        audit: true
+      stateMachine:
+        field: status
+        initial: draft
+        states:
+          draft:
+            transitions:
+              financeapprove:
+                to: finance_approved
+                guards:
+                - finance
+                sets:
+                  financeBy: $user.id
+              recordnotice:
+                to: notified
+                guards:
+                - legal
+                requiredFields:
+                - noticeSentAt
+                - noticeEvidence
+                guard: $record.increasePercent <= 20 && !$record.cutsFreeTier
+          finance_approved:
+            transitions:
+              legalapprove:
+                to: approved
+                guards:
+                - legal
+                sets:
+                  legalBy: $user.id
+          approved:
+            transitions:
+              recordnotice:
+                to: notified
+                guards:
+                - legal
+                requiredFields:
+                - noticeSentAt
+                - noticeEvidence
+          notified:
+            transitions:
+              makeeffective:
+                to: effective
+                guards:
+                - finance
+          effective: {}
+      history:
+        events:
+          financeApprove:
+            trigger: transition
+            transition: financeapprove
+            capture:
+            - target
+            - title
+            - increasePercent
+            - cutsFreeTier
+            - grandfatheringDecision
+            - financeBy
+            - legalBy
+            - noticeSentAt
+            - noticeEvidence
+            - effectiveAt
+            - status
+            label: pricingchange financeApprove
+            severity: info
+          recordNotice:
+            trigger: transition
+            transition: recordnotice
+            capture:
+            - target
+            - title
+            - increasePercent
+            - cutsFreeTier
+            - grandfatheringDecision
+            - financeBy
+            - legalBy
+            - noticeSentAt
+            - noticeEvidence
+            - effectiveAt
+            - status
+            label: pricingchange recordNotice
+            severity: info
+          legalApprove:
+            trigger: transition
+            transition: legalapprove
+            capture:
+            - target
+            - title
+            - increasePercent
+            - cutsFreeTier
+            - grandfatheringDecision
+            - financeBy
+            - legalBy
+            - noticeSentAt
+            - noticeEvidence
+            - effectiveAt
+            - status
+            label: pricingchange legalApprove
+            severity: info
+          makeEffective:
+            trigger: transition
+            transition: makeeffective
+            capture:
+            - target
+            - title
+            - increasePercent
+            - cutsFreeTier
+            - grandfatheringDecision
+            - financeBy
+            - legalBy
+            - noticeSentAt
+            - noticeEvidence
+            - effectiveAt
+            - status
+            label: pricingchange makeEffective
+            severity: info
+        display:
+          endpoint: true
+    kpicheckpoint:
+      collection: kpi-checkpoints
+      object:
+        id:
+          type: uuid
+          primaryKey: true
+          allowUserProvided: true
+        target:
+          type: reference
+          references: adl.acquisition.acquisition.target
+          required: true
+          immutable: true
+        plan:
+          type: reference
+          references: adl.acquisition.acquisition.integrationplan
+          required: true
+          immutable: true
+        reviewDate:
+          type: date
+          required: true
+        arr:
+          type: decimal
+          min: 0
+          required: true
+        retentionPercent:
+          type: decimal
+          min: 0
+          max: 100
+          required: true
+        notes:
+          type: text
+          required: true
+      permissions:
+        list: *id001
+        get: *id001
+        create: &id010
+        - finance
+        - integration
+        update: *id010
+        delete:
+        - maintenance
+      features:
+        audit: true
+  rules:
+    ndaBeforeDiligence:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: startdiligence
+      condition: '!$record.ndaSigned'
+      action: reject
+      severity: error
+      message: Record a signed NDA before diligence.
+    allWorkstreamsDiligenced:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: requestic
+      condition: 'len(query(''diligenceitem'', { target: $record.id, status: ''red_flag''
+        })) > 0 || !some(query(''diligenceitem'', { target: $record.id, stream: ''financial''
+        }), d => d.status == ''cleared'' || d.status == ''waived'') || !some(query(''diligenceitem'',
+        { target: $record.id, stream: ''legal'' }), d => d.status == ''cleared'' ||
+        d.status == ''waived'') || !some(query(''diligenceitem'', { target: $record.id,
+        stream: ''technical'' }), d => d.status == ''cleared'' || d.status == ''waived'')
+        || !some(query(''diligenceitem'', { target: $record.id, stream: ''security''
+        }), d => d.status == ''cleared'' || d.status == ''waived'') || !some(query(''diligenceitem'',
+        { target: $record.id, stream: ''product'' }), d => d.status == ''cleared''
+        || d.status == ''waived'') || !some(query(''diligenceitem'', { target: $record.id,
+        stream: ''people'' }), d => d.status == ''cleared'' || d.status == ''waived'')'
+      action: reject
+      severity: error
+      message: Clear or independently waive every diligence stream before IC review.
+    redFlagWaiverNeedsTwo:
+      trigger:
+        resource: diligenceitem
+        events:
+        - transition
+        transition: waiveflag
+      condition: $record.waivedBy == $record.raisedBy || $record.justification ==
+        null || len($record.justification) < 8
+      action: reject
+      severity: error
+      message: A different reviewer and a written justification are required.
+    authorCannotVote:
+      trigger:
+        resource: icvote
+        events:
+        - transition
+        transition: castvote
+      condition: '!some(query(''icmemo'', { id: $record.memo }), m => m.status ==
+        ''voting'' && m.authorId != $user.id)'
+      action: reject
+      severity: error
+      message: Only non-authors may vote on an open IC memo.
+    icQuorum:
+      trigger:
+        resource: icmemo
+        events:
+        - transition
+        transition: approvememo
+      condition: 'len(query(''icvote'', { memo: $record.id, status: ''cast'', decision:
+        ''approve'' })) < 3 || len(query(''icvote'', { memo: $record.id, status: ''cast'',
+        decision: ''veto'' })) > 0'
+      action: reject
+      severity: error
+      message: Approval needs three distinct approving voters and zero vetoes.
+    memoRequiresIcTarget:
+      trigger:
+        resource: icmemo
+        events:
+        - transition
+        transition: submitmemo
+      condition: '!some(query(''target'', { id: $record.target }), t => t.status ==
+        ''ic_review'')'
+      action: reject
+      severity: error
+      message: Send the fully diligenced target to IC first.
+    targetRequiresApprovedMemo:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: approvetarget
+      condition: '!some(query(''icmemo'', { target: $record.id, status: ''approved''
+        }), m => m.approvedMaxEv > 0)'
+      action: reject
+      severity: error
+      message: An approved IC memo is required.
+    loiNeedsApprovedTarget:
+      trigger:
+        resource: loi
+        events:
+        - transition
+        transition: issueloi
+      condition: '!some(query(''target'', { id: $record.target }), t => t.status ==
+        ''approved'')'
+      action: reject
+      severity: error
+      message: An LOI requires an approved target.
+    loiNeedsActiveRecord:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: openloi
+      condition: 'len(query(''loi'', { target: $record.id, status: ''active'' }))
+        == 0'
+      action: reject
+      severity: error
+      message: Issue an active LOI first.
+    loiMustBeExpired:
+      trigger:
+        resource: loi
+        events:
+        - transition
+        transition: lapseloi
+      condition: $record.exclusivityEnds >= now()
+      action: reject
+      severity: error
+      message: Only an expired active LOI may lapse.
+    targetReturnNeedsLapsedLoi:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: returnapproved
+      condition: 'len(query(''loi'', { target: $record.id, status: ''lapsed'' }))
+        == 0'
+      action: reject
+      severity: error
+      message: A lapsed LOI is required before returning to approved.
+    signWithinMandate:
+      trigger:
+        resource: deal
+        events:
+        - transition
+        transition: signdeal
+      condition: '!some(query(''icmemo'', { id: $record.memo }), m => m.target ==
+        $record.target && m.status == ''approved'' && $record.signedEv <= m.approvedMaxEv)'
+      action: reject
+      severity: error
+      message: Signed enterprise value must stay within this target’s approved IC
+        mandate.
+    signRequiresActiveLoi:
+      trigger:
+        resource: deal
+        events:
+        - transition
+        transition: signdeal
+      condition: '!some(query(''loi'', { id: $record.loi }), l => l.target == $record.target
+        && l.status == ''active'' && l.exclusivityEnds > now())'
+      action: reject
+      severity: error
+      message: Signing requires an active, unexpired LOI for this target.
+    regulatoryClearanceOverThreshold:
+      trigger:
+        resource: deal
+        events:
+        - transition
+        transition: closedeal
+      condition: $record.signedEv > $record.regulatoryThreshold && !$record.regulatoryCleared
+      action: reject
+      severity: error
+      message: Record regulatory clearance before closing above the configured threshold.
+    targetSignatureBackedByDeal:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: marksigned
+      condition: 'len(query(''deal'', { target: $record.id, status: ''signed'' }))
+        == 0'
+      action: reject
+      severity: error
+      message: Sign a deal before marking the target signed.
+    targetCloseBackedByDeal:
+      trigger:
+        resource: target
+        events:
+        - transition
+        transition: markclosed
+      condition: 'len(query(''deal'', { target: $record.id, status: ''closed'' }))
+        == 0'
+      action: reject
+      severity: error
+      message: Close the deal before marking the target closed.
+    integrationAfterClose:
+      trigger:
+        resource: integrationplan
+        events:
+        - create
+        - update
+      condition: '!some(query(''deal'', { id: $record.deal }), d => d.target == $record.target
+        && d.status == ''closed'')'
+      action: reject
+      severity: error
+      message: Integration starts only after the target’s deal closes.
+    cutoverFourEyes:
+      trigger:
+        resource: workstream
+        events:
+        - transition
+        transition: cutover
+      condition: '!$record.backupVerified || $record.backupEvidence == null || $record.rollbackPlan
+        == null || len($record.rollbackPlan) < 8 || $record.approvedBy == $record.readyBy'
+      action: reject
+      severity: error
+      message: Cutover needs backup evidence, a rollback plan and an independent approver.
+    billingAfterAuth:
+      trigger:
+        resource: workstream
+        events:
+        - transition
+        transition: cutover
+      condition: '$record.kind == ''billing'' && len(query(''workstream'', { plan:
+        $record.plan, kind: ''auth'', status: ''done'' })) == 0'
+      action: reject
+      severity: error
+      message: Finish the authentication workstream before billing cutover.
+    pricingNeedsSignoffAndNotice:
+      trigger:
+        resource: pricingchange
+        events:
+        - transition
+        transition: makeeffective
+      condition: (($record.increasePercent > 20 || $record.cutsFreeTier) && ($record.financeBy
+        == null || $record.legalBy == null)) || ($record.cutsFreeTier && ($record.grandfatheringDecision
+        == null || len($record.grandfatheringDecision) < 8)) || $record.noticeSentAt
+        == null || dateDiff(now(), $record.noticeSentAt, 'day') < 30 || now() < $record.effectiveAt
+      action: reject
+      severity: error
+      message: Pricing needs required sign-offs, grandfathering for free-tier cuts,
+        and 30 elapsed notice days.
+    noticeDateValid:
+      trigger:
+        resource: pricingchange
+        events:
+        - transition
+        transition: recordnotice
+      condition: $record.noticeSentAt > now() || dateDiff($record.effectiveAt, $record.noticeSentAt,
+        'day') < 30
+      action: reject
+      severity: error
+      message: Record a past notice date and an effective date at least 30 days later.
+    icmemoEvidenceFrozen:
+      trigger:
+        resource: icmemo
+        events:
+        - update
+        - transition
+      condition: ($previous.status != 'draft') && ($record.target != $previous.target
+        || $record.approvedMaxEv != $previous.approvedMaxEv || $record.rationale !=
+        $previous.rationale || $record.authorId != $previous.authorId)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    icvoteEvidenceFrozen:
+      trigger:
+        resource: icvote
+        events:
+        - update
+        - transition
+      condition: ($previous.status != 'draft') && ($record.memo != $previous.memo
+        || $record.decision != $previous.decision || $record.voterId != $previous.voterId)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    diligenceitemEvidenceFrozen:
+      trigger:
+        resource: diligenceitem
+        events:
+        - update
+        - transition
+      condition: ($previous.status != 'open') && ($record.target != $previous.target
+        || $record.stream != $previous.stream || $record.summary != $previous.summary
+        || $record.raisedBy != $previous.raisedBy)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    dealEvidenceFrozen:
+      trigger:
+        resource: deal
+        events:
+        - update
+        - transition
+      condition: ($previous.status != 'draft') && ($record.target != $previous.target
+        || $record.memo != $previous.memo || $record.loi != $previous.loi || $record.signedEv
+        != $previous.signedEv || $record.regulatoryThreshold != $previous.regulatoryThreshold)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    pricingchangeEvidenceFrozen:
+      trigger:
+        resource: pricingchange
+        events:
+        - update
+        - transition
+      condition: ($previous.status != 'draft') && ($record.target != $previous.target
+        || $record.increasePercent != $previous.increasePercent || $record.cutsFreeTier
+        != $previous.cutsFreeTier || $record.effectiveAt != $previous.effectiveAt)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    noticeEvidenceFrozen:
+      trigger:
+        resource: pricingchange
+        events:
+        - update
+        - transition
+      condition: ($previous.status == 'notified' || $previous.status == 'effective')
+        && ($record.noticeSentAt != $previous.noticeSentAt || $record.noticeEvidence
+        != $previous.noticeEvidence || $record.grandfatheringDecision != $previous.grandfatheringDecision)
+      action: reject
+      severity: error
+      message: Notice and customer-treatment evidence is fixed once recorded.
+    diligenceitemActorsAreServerAssigned:
+      trigger:
+        resource: diligenceitem
+        events:
+        - create
+      condition: $record.raisedBy != null || $record.waivedBy != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    icmemoActorsAreServerAssigned:
+      trigger:
+        resource: icmemo
+        events:
+        - create
+      condition: $record.authorId != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    icvoteActorsAreServerAssigned:
+      trigger:
+        resource: icvote
+        events:
+        - create
+      condition: $record.voterId != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    dealActorsAreServerAssigned:
+      trigger:
+        resource: deal
+        events:
+        - create
+      condition: $record.signedBy != null || $record.closedBy != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    workstreamActorsAreServerAssigned:
+      trigger:
+        resource: workstream
+        events:
+        - create
+      condition: $record.readyBy != null || $record.approvedBy != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    pricingchangeActorsAreServerAssigned:
+      trigger:
+        resource: pricingchange
+        events:
+        - create
+      condition: $record.financeBy != null || $record.legalBy != null
+      action: reject
+      severity: error
+      message: Workflow actors are assigned by the server.
+    clearanceMustBeRecorded:
+      trigger:
+        resource: deal
+        events:
+        - create
+      condition: $record.regulatoryCleared
+      action: reject
+      severity: error
+      message: Record clearance through the legal review step.
+    workstreamEvidenceFrozen:
+      trigger:
+        resource: workstream
+        events:
+        - update
+        - transition
+      condition: ($previous.status == 'cutover' || $previous.status == 'done' || $previous.status
+        == 'rolled_back') && ($record.backupVerified != $previous.backupVerified ||
+        $record.backupEvidence != $previous.backupEvidence || $record.rollbackPlan
+        != $previous.rollbackPlan || $record.readyBy != $previous.readyBy || $record.approvedBy
+        != $previous.approvedBy)
+      action: reject
+      severity: error
+      message: Recorded decision evidence cannot be rewritten.
+    waiverEvidenceFrozen:
+      trigger:
+        resource: diligenceitem
+        events:
+        - update
+        - transition
+      condition: $previous.status == 'waived' && ($record.justification != $previous.justification
+        || $record.waivedBy != $previous.waivedBy)
+      action: reject
+      severity: error
+      message: A recorded waiver cannot be rewritten.
+  schedules:
+    expireExclusivity:
+      recurrence: daily at 01:10
+      source:
+        resource: loi
+        filter: status == 'active' && exclusivityEnds < now()
+      action: transition
+      transition: lapseloi
+  workflows:
+    lapsedLoiReopensTarget:
+      trigger:
+        resource: loi
+        event: transition
+        transition: lapseloi
+      steps:
+      - name: returnTarget
+        action: transition
+        resource: target
+        transition: returnapproved
+        target: $trigger.record.target

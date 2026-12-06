@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Live desk · Acquisition Desk</title>
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="stylesheet" href="/app/app.css" />
+    <link rel="icon" href="/assets/favicon.svg" />
+    <script type="module" src="/assets/theme.js"></script>
+    <script type="module" src="/app/app.js"></script>
+  </head>
+  <body>
+    <a class="skip button" href="#content">Skip to workspace</a>
+    <div class="demo-banner">
+      Working demonstration with invented companies · Actions change shared demo
+      records
+    </div>
+    <header class="app-header">
+      <button
+        id="nav-toggle"
+        class="quiet"
+        aria-label="Toggle navigation"
+        aria-expanded="true"
+      >
+        ☰</button
+      ><a class="brand" href="/"
+        ><span class="brand-mark">L</span
+        ><span>Acquisition Desk<small>LARKSPUR SOFTWARE GROUP</small></span></a
+      >
+      <div class="session-controls">
+        <label for="role-select">Demonstration account</label
+        ><select id="role-select" aria-label="Demonstration account"></select
+        ><button id="refresh" aria-label="Refresh live records">↻</button
+        ><button data-theme-toggle aria-label="Change color theme">◐</button>
+      </div>
+    </header>
+    <div class="app-shell">
+      <aside class="app-nav" id="app-nav">
+        <p class="eyebrow">Workspaces</p>
+        <nav aria-label="Workspaces">
+          <a href="#view=pipeline" data-view="pipeline"
+            >01 <span>Deal pipeline</span></a
+          ><a href="#view=committee" data-view="committee"
+            >02 <span>Investment committee</span></a
+          ><a href="#view=integration" data-view="integration"
+            >03 <span>Integration cutovers</span></a
+          ><a href="#view=pricing" data-view="pricing"
+            >04 <span>Pricing &amp; notice</span></a
+          >
+        </nav>
+        <div class="nav-footer">
+          <p>Decisions run as the account selected above.</p>
+          <a href="/api/v1/docs" target="_blank" rel="noopener"
+            >API documentation ↗</a
+          ><a href="/">About this demonstration</a>
+          <p>Sample password: <code>Demo123!</code></p>
+        </div>
+      </aside>
+      <main id="content" class="workspace">
+        <header class="workspace-heading">
+          <div>
+            <p class="eyebrow" id="role-label">
+              Connecting to the demonstration
+            </p>
+            <h1 id="view-title">Deal pipeline</h1>
+            <p id="view-description" class="muted"></p>
+          </div>
+          <button id="details-toggle" class="quiet" aria-expanded="true">
+            Details
+          </button>
+        </header>
+        <div id="feedback" class="status" role="status" aria-live="polite">
+          Loading the live records…
+        </div>
+        <div id="metrics" class="metrics"></div>
+        <section id="board" aria-label="Live workflow records"></section>
+      </main>
+      <aside id="details" class="details" aria-label="Selected record">
+        <div class="empty">
+          Select a record to inspect its evidence and next decisions.
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

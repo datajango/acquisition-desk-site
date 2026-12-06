@@ -1,10 +1,98 @@
 # Acquisition Desk
 
-A working demonstration for Larkspur Software Group, an invented software
-acquirer. Every company, person, transaction and metric is fictional.
+**Every deal clears the same gates, every time.**
 
-Implementation is tracked by
+A working demonstration with invented companies. Larkspur Software Group buys
+and integrates fictional software businesses. Seven roles share one console:
+analyst, diligence, IC, integration, finance, legal and admin. Every decision
+calls Kalos; refused requests display the server's response.
+
+The application is awaiting deployment. Infrastructure is tracked in
+[datajango/kalos#2215](https://github.com/datajango/kalos/issues/2215); the website
+catalog and walkthrough are tracked in
 [datajango/infinity-sdg-site#60](https://github.com/datajango/infinity-sdg-site/issues/60).
-The application and its server-enforced workflow checks are under development.
 
-Copyright © 2026 Infinity Software Development Group, LLC. All rights reserved.
+## What it enforces
+
+| Gate | Allowed case | Refused case |
+|---|---|---|
+| NDA before diligence | Signed NDA recorded | NDA absent |
+| Six diligence streams | Each cleared or waived; no red flag | Missing stream or unresolved flag |
+| Independent waiver | Different reviewer with justification | Flag raiser or short justification |
+| Author cannot vote | Another IC member | Memo author, including forged voter identity |
+| IC quorum | Three distinct approvals, no veto | Two approvals, repeat voter or veto |
+| Signing mandate | EV within approved memo | EV above mandate or expired LOI |
+| Regulatory close | Recorded clearance above configured threshold | Missing clearance |
+| Integration after close | Plan references a closed deal for that target | Signed but unclosed deal |
+| Independent cutover | Verified backup, rollback plan, different approver | Missing evidence or same reviewer |
+| Billing after auth | Authentication workstream is done | Auth still awaiting cutover or completion |
+| Pricing and notice | Required sign-offs, grandfathering, 30 elapsed notice days | Early effective date, absent sign-off or missing customer treatment |
+| Daily LOI expiry | Expired active LOI lapses; target returns to approved | Unexpired LOI stays active |
+
+Authenticated user IDs supply workflow actors. Cast votes, approved mandates,
+signed terms, completed review evidence and recorded notices cannot be rewritten.
+Three votes from one person do not make a quorum. A unique index enforces the
+memo/voter combination. The expiry schedule runs daily at 01:10 in the server's
+scheduler; its target reset is an ADL workflow.
+
+Notice recording is a legal-role **attestation of an external communication**.
+It requires evidence and dates; this app sends no customer notices. Thresholds
+and valuations are fictional demonstration policy, not business or legal advice.
+
+## The four workspaces
+
+- **Pipeline:** targets grouped by stage, ARR, asking EV and elapsed stage days;
+  diligence, IC memo, LOI, deal and integration-plan creation.
+- **Investment committee:** recorded votes, author separation, quorum and veto.
+- **Integration:** five workstreams, backup and rollback evidence, independent
+  cutover, completion and rollback; the 90-day KPI baseline.
+- **Pricing:** sign-offs, customer treatment, notice evidence and elapsed days.
+
+The left navigation and right details panel collapse independently. Hash routes
+keep one application shell. Theme selection persists. `#view=pricing&as=finance1`
+and `#view=pipeline&as=legal1&record=UUID` open role-specific examples.
+
+## Fictional fixtures
+
+Six targets cover screening, diligence, IC review, exclusivity, closed integration
+and a passed opportunity. Huddlewise has a security red flag; Reelhaven has a
+veto; Tallyform has an expired LOI and an over-mandate draft deal. Quillmark has
+billing blocked by authentication and a pricing notice 27 days old.
+
+The public demonstration accounts are `analyst1`, `diligence1`, `diligence2`,
+`ic1`–`ic4`, `integration1`, `integration2`, `finance1`, `legal1` and `admin`.
+Their password is **Demo123!**. These credentials are only for invented demo
+records. Actions run with each user's actual roles, including during seeding.
+
+## Run and verify locally
+
+Requires the adjacent Kalos checkout, its PostgreSQL test fixture on loopback
+port 5433, Python with PyYAML/httpx/Playwright/Pillow, and Chrome. The verified
+runtime is `kalos-runtime:0.29.14-657b1fb70`. Extract its `/opt/kalos` directory to
+`~/.cache/isdg-runtime/0.29.14-657b1fb70`, or set `KALOS_RUNTIME` to that directory.
+`KALOS_REPO` overrides the adjacent checkout location.
+
+```bash
+python3 scripts/build-domain.py
+python3 seeds/gen_seed.py
+python3 scripts/check-workflow.py
+python3 scripts/local-demo.py
+# In another terminal, while local-demo.py is serving:
+python3 scripts/check-browser.py
+```
+
+The workflow check recreates only `kalos_acquisition_qa` in the test fixture.
+Do not run it alongside local-demo.py: they use that same disposable database.
+Ctrl-C stops the preview and runtime. No Python process is required in production;
+Caddy serves the static frontend and Kalos serves the API and documentation.
+
+`backend/domain.yaml` and `suite.yaml` are generated by `scripts/build-domain.py`.
+The seed generator emits deterministic IDs, role-authored actions, UI fixtures
+and `seeds/written-on.txt`. Fleet deployment uses that date to preserve the
+fixtures' ages. Regenerate fixtures deliberately; normal deploys preserve an
+initialized generation. `config.json` is a local template; the fleet renderer
+replaces all deployment paths and secret placeholders on the server.
+
+The frontend is static ES modules and CSS with no build step. Review screenshots
+are 2x WebP captures from the disposable local runtime, **not production**.
+See `docs/qa/2026-12-06.md` for verification and remaining deployment checks.

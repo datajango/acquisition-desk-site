@@ -1,0 +1,6 @@
+adl: 0.6.0
+suite:
+  name: acquisition
+  version: 1.0.0
+  domains:
+  - ./backend/domain.yaml

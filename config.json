@@ -1,0 +1,93 @@
+{
+  "logging": {
+    "level": "info",
+    "format": "text",
+    "file": {
+      "path": "./work/kalosd.log",
+      "max_size_mb": 10,
+      "max_files": 2
+    }
+  },
+  "transport": {
+    "rest": {
+      "host": "127.0.0.1",
+      "port": 9280,
+      "hosts": "localhost,127.0.0.1"
+    }
+  },
+  "authd": {
+    "password": {
+      "disable_checking": false
+    },
+    "store": "default",
+    "jwt": {
+      "secret": "acquisition-desk-local-only-NOT-FOR-PRODUCTION",
+      "access_token_ttl_seconds": 3600,
+      "refresh_token_ttl_seconds": 604800
+    },
+    "identity": {
+      "readiness": "report"
+    }
+  },
+  "store": {
+    "postgres": {
+      "conninfo": "host=127.0.0.1 port=5433 dbname=kalos_acquisition_local user=postgres password=postgres",
+      "name": "default",
+      "pool_size": 4
+    }
+  },
+  "adl": {
+    "domain_files": [
+      "../kalos/plugins/authd/adl/identity.yaml",
+      "./suite.yaml"
+    ]
+  },
+  "seeder": {
+    "enabled": true,
+    "stop_on_failure": true,
+    "state_file": "./work/seeder-state.json",
+    "jobs": [
+      {
+        "name": "acquisition-desk",
+        "seed_file": "./seeds/seed.yaml",
+        "policy": "when_changed"
+      }
+    ]
+  },
+  "core": {
+    "management_socket": "./work/kalosd.sock",
+    "plugin_dirs": [
+      "../kalos/build/bin/Release/plugins"
+    ],
+    "plugins": [
+      {
+        "name": "transport.rest",
+        "path": "kalos_rest.dll",
+        "enabled": true
+      },
+      {
+        "name": "store.postgres",
+        "path": "kalos_postgres.dll",
+        "enabled": true
+      },
+      {
+        "name": "handler.authd",
+        "path": "kalos_authd.dll",
+        "enabled": true
+      },
+      {
+        "name": "adl",
+        "path": "kalos_adl.dll",
+        "enabled": true
+      },
+      {
+        "name": "seeder",
+        "path": "kalos_seeder.dll",
+        "enabled": true
+      }
+    ]
+  },
+  "rate_limit": {
+    "enabled": false
+  }
+}
